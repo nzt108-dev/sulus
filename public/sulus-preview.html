@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sulus — The Direct Way to Move Cars in California</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0A;--bg2:#111;--card:#161616;
+  --accent:#FF4D00;--cyan:#00D4FF;--green:#10B981;--red:#F43F5E;
+  --text:#fff;--muted:#666;--muted2:#999;
+  --border:rgba(255,255,255,0.07)
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 56px;background:rgba(10,10,10,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.logo b{color:var(--accent)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--accent);color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 24px;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:72px;overflow:hidden;position:relative;background-image:url('/images/hero-truck.jpg');background-size:cover;background-position:center 40%}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.92) 45%,rgba(0,0,0,.55) 100%);z-index:1}
+.hero-left{padding:72px 48px 72px 56px;position:relative;z-index:2}
+.hero-right{height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 32px 24px 0;position:relative}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,77,0,.1);border:1px solid rgba(255,77,0,.25);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;margin-bottom:40px}
+.bdot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(64px,7vw,96px);line-height:.88;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:32px}
+h1 .outline{-webkit-text-stroke:2px #fff;color:transparent}
+h1 .hot{color:var(--accent)}
+.sub{font-size:16px;line-height:1.7;color:var(--muted2);max-width:440px;margin-bottom:44px}
+.sub strong{color:#fff}
+.btns{display:flex;gap:12px;margin-bottom:56px;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 32px;text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.btn-p:hover{opacity:.85}
+.btn-s{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);color:#fff;font-weight:600;font-size:13px;padding:14px 28px;border:1px solid rgba(255,255,255,.1);text-decoration:none;transition:border-color .2s;white-space:nowrap}
+.btn-s:hover{border-color:rgba(255,255,255,.3)}
+.stats{display:flex;gap:0;border-top:1px solid var(--border);padding-top:28px}
+.stat{padding-right:36px;margin-right:36px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-v{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:34px;color:var(--accent);line-height:1}
+.stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+
+/* ── DASHBOARD MOCKUP ── */
+.dash{background:#111;border:1px solid rgba(255,77,0,.12);border-radius:12px;overflow:hidden;width:100%;max-width:520px;box-shadow:0 32px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,77,0,.04)}
+.dtb{background:#0A0A0A;padding:12px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,77,0,.08)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.r{background:#F43F5E}.dot.y{background:#FBBF24}.dot.g{background:#10B981}
+.durl{flex:1;margin:0 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:5px 12px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#555;text-align:center}
+.db{padding:18px}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dt{font-size:14px;font-weight:700}
+.dbtn{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:7px 14px;border:none;border-radius:5px;letter-spacing:.04em;cursor:pointer}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.ds{background:#0D0D0D;border:1px solid rgba(255,77,0,.08);border-radius:7px;padding:12px}
+.dsv{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;line-height:1;margin-bottom:3px}
+.dsv.up{color:var(--green)}.dsv.red{color:var(--red)}
+.dsl{font-size:10px;color:#555;font-weight:500}
+.dsd{font-size:9px;font-weight:600;margin-top:3px;color:var(--green)}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.lht{font-size:11px;font-weight:700;color:#555;letter-spacing:.08em;text-transform:uppercase}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#0D0D0D;border:1px solid rgba(255,255,255,.04);border-radius:7px;margin-bottom:7px;cursor:pointer;transition:border-color .2s}
+.row:hover{border-color:rgba(255,77,0,.25)}
+.ri{display:flex;align-items:center;gap:10px}
+.ric{width:32px;height:32px;background:rgba(255,77,0,.08);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.rr{font-size:12px;font-weight:600}
+.rm{font-size:10px;color:#555;margin-top:2px}
+.rp{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--green);text-align:right}
+.rs{font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;margin-top:3px;display:inline-block}
+.open{background:rgba(16,185,129,.1);color:var(--green)}
+.offers{background:rgba(255,77,0,.1);color:var(--accent)}
+
+/* ── TICKER ── */
+.ticker{background:var(--accent);padding:12px 0;overflow:hidden;white-space:nowrap}
+.ttrack{display:inline-flex;animation:scroll 20s linear infinite}
+.ti{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:0 36px;color:#000}
+.tsep{color:rgba(0,0,0,.3)}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── NETWORK VIZ ── */
+.viz{padding:100px 56px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative}
+.viz::before{content:'';position:absolute;inset:0;background-image:url('/images/freeway-night.jpg');background-size:cover;background-position:center;opacity:.12;z-index:0}
+.viz-inner{position:relative;z-index:1}
+.viz-inner{max-width:1100px;margin:0 auto}
+.viz-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;text-align:center}
+.viz-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,5vw,68px);text-transform:uppercase;line-height:.9;text-align:center;margin-bottom:16px}
+.viz-sub{font-size:15px;color:var(--muted2);text-align:center;margin-bottom:64px}
+.viz-panels{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.viz-panel{background:var(--bg);padding:48px 40px}
+.vp-label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:36px}
+.vp-dot{width:8px;height:8px;border-radius:50%}
+.bad{background:var(--red)}.good{background:var(--accent)}
+.vp-label.bad-l{color:var(--red)}.vp-label.good-l{color:var(--accent)}
+
+/* California map */
+.ca-map{width:100%;height:auto;max-height:380px}
+.ca-outline-bad{fill:rgba(244,63,94,.04);stroke:rgba(244,63,94,.18);stroke-width:1.5}
+.ca-outline-good{fill:rgba(255,77,0,.04);stroke:rgba(255,77,0,.18);stroke-width:1.5}
+.broker-box{fill:rgba(244,63,94,.1);stroke:rgba(244,63,94,.5);stroke-width:1.5}
+.broker-lbl{fill:var(--red);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;letter-spacing:1px}
+.broker-fee{fill:rgba(244,63,94,.55);font-family:'JetBrains Mono',monospace;font-size:9px}
+.city-bad{fill:#161616;stroke:rgba(244,63,94,.4);stroke-width:1.5}
+.city-good{fill:#161616;stroke:rgba(255,77,0,.5);stroke-width:1.5}
+.city-lbl{fill:#777;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:.05em}
+.route-bad{stroke:rgba(244,63,94,.35);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.route-good{stroke:var(--accent);stroke-width:2;fill:none}
+.route-dim{stroke:rgba(255,77,0,.3);stroke-width:1.2;fill:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* viz footnote */
+.viz-note{margin-top:32px;text-align:center;font-size:13px;color:var(--muted);font-style:italic}
+.viz-note b{color:var(--accent);font-style:normal}
+
+/* ── COMPARE ── */
+.compare{padding:100px 56px;max-width:1000px;margin:0 auto;text-align:center}
+.s-tag{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.s-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,5vw,64px);text-transform:uppercase;line-height:.9;margin-bottom:12px}
+.s-sub{font-size:15px;color:var(--muted2);margin-bottom:56px}
+.ctable{display:grid;grid-template-columns:1fr 1fr;background:var(--border);gap:2px;text-align:left;border-radius:2px;overflow:hidden}
+.ch{padding:28px 32px;background:var(--card);border-bottom:1px solid var(--border)}
+.ch.b{background:rgba(244,63,94,.04)}
+.ch.s{background:rgba(255,77,0,.04)}
+.chn{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.chn.b{color:var(--red)}.chn.s{color:var(--accent)}
+.chp{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:600;line-height:1}
+.chp.b{color:var(--red)}.chp.s{color:var(--green)}
+.chn2{font-size:11px;color:var(--muted);margin-top:4px}
+.cr{display:contents}
+.cc{padding:16px 32px;font-size:13px;background:var(--card);border-bottom:1px solid rgba(255,255,255,.03);display:flex;align-items:center;gap:10px}
+.cc.b{color:var(--muted2)}.cc.s{color:#ddd}
+.ci{font-size:15px;flex-shrink:0}
+
+/* ── HOW IT WORKS ── */
+.hiw{padding:100px 56px;max-width:1100px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:56px}
+.step{background:var(--bg);padding:48px 36px;position:relative;overflow:hidden;border:1px solid var(--border);isolation:isolate}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.step:hover::before{transform:scaleX(1)}
+.sn{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:72px;color:rgba(255,77,0,.1);line-height:1;margin-bottom:14px}
+.st{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;margin-bottom:12px}
+.sp{font-size:14px;color:var(--muted2);line-height:1.7}
+
+/* ── WAITLIST ── */
+#waitlist{background:var(--accent);padding:100px 56px;text-align:center}
+#waitlist h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(56px,7vw,88px);text-transform:uppercase;line-height:.88;color:#000;margin-bottom:16px}
+#waitlist p{font-size:16px;color:rgba(0,0,0,.55);margin-bottom:44px}
+.wlf{display:flex;max-width:480px;margin:0 auto}
+.wlf input{flex:1;background:#000;border:none;color:#fff;font-size:14px;padding:17px 22px;outline:none;font-family:'Inter',sans-serif}
+.wlf input::placeholder{color:#444}
+.wlf button{background:#000;color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:17px 26px;border:none;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:background .2s}
+.wlf button:hover{background:#111}
+
+footer{background:#000;padding:32px 56px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.05)}
+footer p{font-size:12px;color:#2a2a2a}
+footer .logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .nav-cta{font-size:11px;padding:9px 18px}
+
+  .hero{grid-template-columns:1fr;padding-top:68px}
+  .hero-left{padding:48px 24px 36px}
+  .hero-right{height:auto;padding:0 24px 48px;justify-content:stretch}
+  h1{font-size:clamp(52px,14vw,72px)}
+  .sub{font-size:15px;margin-bottom:32px;max-width:100%}
+  .btns{flex-direction:column;gap:10px;margin-bottom:40px}
+  .btn-p,.btn-s{justify-content:center;width:100%}
+  .stats{flex-wrap:wrap;row-gap:16px}
+  .stat{min-width:80px;padding-right:28px;margin-right:28px}
+
+  .dash{max-width:100%}
+  .dstats{grid-template-columns:1fr 1fr}
+  .durl{display:none}
+
+  .ticker .ti{font-size:13px;padding:0 24px}
+
+  .viz{padding:72px 24px}
+  .viz-panels{grid-template-columns:1fr;gap:0}
+  .viz-panel{padding:32px 24px}
+  .ca-map{max-height:260px}
+
+  .compare{padding:72px 24px}
+  .s-title{font-size:clamp(36px,9vw,48px)}
+  .ctable{grid-template-columns:1fr}
+  .ch{padding:22px 24px}
+  .chp{font-size:30px}
+  .cc{padding:14px 24px;font-size:12px}
+
+  .hiw{padding:72px 24px}
+  .steps{grid-template-columns:1fr;gap:0}
+  .step{padding:36px 28px}
+  .sn{font-size:52px}
+
+  #waitlist{padding:80px 24px}
+  #waitlist h2{font-size:clamp(48px,12vw,64px)}
+  .wlf{flex-direction:column}
+  .wlf input,.wlf button{width:100%;padding:16px 20px}
+
+  footer{flex-direction:column;gap:12px;text-align:center;padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SU<b>L</b>US</div>
+  <ul class="nav-links">
+    <li><a href="#viz">How it works</a></li>
+    <li><a href="#compare">vs Brokers</a></li>
+    <li><a href="#waitlist">For carriers</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge"><span class="bdot"></span>Launching California 2026</div>
+    <h1>Move Cars<br><span class="outline">Without</span><br><span class="hot">Brokers.</span></h1>
+    <p class="sub">Sulus connects customers, carriers, flippers and dealers <strong>directly</strong>. No broker fees. No assignment without your say. California only.</p>
+    <div class="btns">
+      <a href="#waitlist" class="btn-p">Join the Waitlist <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#compare" class="btn-s">See savings →</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-v">$0</div><div class="stat-l">Broker fee</div></div>
+      <div class="stat"><div class="stat-v">Direct</div><div class="stat-l">Always</div></div>
+      <div class="stat"><div class="stat-v">CA</div><div class="stat-l">Launch market</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="dash">
+      <div class="dtb">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="durl">app.sulus.io/dashboard</div>
+      </div>
+      <div class="db">
+        <div class="dh">
+          <div class="dt">Active Routes — California</div>
+          <button class="dbtn">+ Post Route</button>
+        </div>
+        <div class="dstats">
+          <div class="ds"><div class="dsv up">$0</div><div class="dsl">Broker fees</div><div class="dsd">↓ 100% saved</div></div>
+          <div class="ds"><div class="dsv">24</div><div class="dsl">Live listings</div><div class="dsd" style="color:var(--accent)">↑ 8 today</div></div>
+          <div class="ds"><div class="dsv">4.2h</div><div class="dsl">Avg response</div><div class="dsd">↓ vs broker</div></div>
+          <div class="ds"><div class="dsv up">$420</div><div class="dsl">Avg saving</div><div class="dsd">per move</div></div>
+        </div>
+        <div class="lhead"><div class="lht">Live Listings</div></div>
+        <div class="row">
+          <div class="ri"><div class="ric">🚗</div><div><div class="rr">Los Angeles → San Francisco</div><div class="rm">Toyota Camry 2022 · Open transport</div></div></div>
+          <div><div class="rp">$380</div><div class="rs open">Open</div></div>
+        </div>
+        <div class="row">
+          <div class="ri"><div class="ric">🚙</div><div><div class="rr">San Diego → Sacramento</div><div class="rm">BMW X5 2021 · Enclosed · 2 offers</div></div></div>
+          <div><div class="rp">$620</div><div class="rs offers">2 offers</div></div>
+        </div>
+        <div class="row">
+          <div class="ri"><div class="ric">🏎️</div><div><div class="rr">Fresno → Los Angeles</div><div class="rm">Tesla Model 3 · Open transport</div></div></div>
+          <div><div class="rp">$290</div><div class="rs open">Open</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ttrack">
+    <span class="ti">No broker fees</span><span class="ti tsep">×</span>
+    <span class="ti">Direct connections</span><span class="ti tsep">×</span>
+    <span class="ti">California only</span><span class="ti tsep">×</span>
+    <span class="ti">Your price, your deal</span><span class="ti tsep">×</span>
+    <span class="ti">No assignment</span><span class="ti tsep">×</span>
+    <span class="ti">Free to join</span><span class="ti tsep">×</span>
+    <span class="ti">No broker fees</span><span class="ti tsep">×</span>
+    <span class="ti">Direct connections</span><span class="ti tsep">×</span>
+    <span class="ti">California only</span><span class="ti tsep">×</span>
+    <span class="ti">Your price, your deal</span><span class="ti tsep">×</span>
+    <span class="ti">No assignment</span><span class="ti tsep">×</span>
+    <span class="ti">Free to join</span><span class="ti tsep">×</span>
+  </div>
+</div>
+
+<!-- NETWORK VIZ -->
+<section id="viz" class="viz">
+  <div class="viz-inner">
+    <div class="viz-label">The problem we solve</div>
+    <div class="viz-title">Direct beats<br>brokered. Always.</div>
+    <div class="viz-sub">Every broker in the chain adds a cut. Sulus removes the chain.</div>
+
+    <div class="viz-panels">
+
+      <!-- OLD WAY — California map with broker hub -->
+      <div class="viz-panel">
+        <div class="vp-label bad-l"><span class="vp-dot bad"></span>The old way — through a broker</div>
+        <svg class="ca-map" viewBox="0 0 460 540" xmlns="http://www.w3.org/2000/svg">
+          <path class="ca-outline-bad" d="M110,10 L408,8 L438,15 L445,85 L448,170 L450,262 L450,362 L447,442 L430,492 L408,516 L372,524 L318,524 L278,512 L252,488 L218,458 L188,422 L155,382 L118,332 L86,280 L60,236 L50,204 C48,194 53,183 60,176 L72,158 L86,126 L98,90 L108,54 L110,26 Z"/>
+          <!-- Broker hub center -->
+          <rect x="200" y="260" width="92" height="48" rx="4" class="broker-box"/>
+          <text x="246" y="280" text-anchor="middle" class="broker-lbl">BROKER</text>
+          <text x="246" y="298" text-anchor="middle" class="broker-fee">+15–25% fee</text>
+          <!-- City nodes -->
+          <circle cx="68" cy="200" r="16" class="city-bad"/>
+          <text x="68" y="204" text-anchor="middle" class="city-lbl">SF</text>
+          <circle cx="294" cy="172" r="16" class="city-bad"/>
+          <text x="294" y="176" text-anchor="middle" class="city-lbl">SAC</text>
+          <circle cx="192" cy="404" r="16" class="city-bad"/>
+          <text x="192" y="408" text-anchor="middle" class="city-lbl">LA</text>
+          <circle cx="222" cy="482" r="13" class="city-bad"/>
+          <text x="222" y="486" text-anchor="middle" class="city-lbl">SD</text>
+          <!-- Routes through broker -->
+          <line x1="80" y1="210" x2="205" y2="272" class="route-bad"/>
+          <line x1="292" y1="186" x2="252" y2="262" class="route-bad"/>
+          <line x1="194" y1="389" x2="234" y2="308" class="route-bad"/>
+          <line x1="224" y1="469" x2="244" y2="308" class="route-bad"/>
+        </svg>
+      </div>
+
+      <!-- SULUS WAY — California map with direct routes -->
+      <div class="viz-panel">
+        <div class="vp-label good-l"><span class="vp-dot good"></span>The Sulus way — direct</div>
+        <svg class="ca-map" viewBox="0 0 460 540" xmlns="http://www.w3.org/2000/svg">
+          <path class="ca-outline-good" d="M110,10 L408,8 L438,15 L445,85 L448,170 L450,262 L450,362 L447,442 L430,492 L408,516 L372,524 L318,524 L278,512 L252,488 L218,458 L188,422 L155,382 L118,332 L86,280 L60,236 L50,204 C48,194 53,183 60,176 L72,158 L86,126 L98,90 L108,54 L110,26 Z"/>
+
+          <!-- Route paths (defined for animateMotion) -->
+          <path id="p-sfla" d="M68,200 C90,280 150,350 192,404" class="route-good" style="stroke-dasharray:270;stroke-dashoffset:270;animation:draw 1.2s .3s ease forwards"/>
+          <path id="p-sacla" d="M294,172 C310,255 260,330 192,404" class="route-dim" style="stroke-dasharray:270;stroke-dashoffset:270;animation:draw 1.2s .7s ease forwards"/>
+          <line id="p-sfsac" x1="68" y1="200" x2="294" y2="172" class="route-good" style="stroke-dasharray:232;stroke-dashoffset:232;animation:draw 1s .5s ease forwards"/>
+          <line id="p-lasd" x1="192" y1="404" x2="222" y2="482" class="route-good" style="stroke-dasharray:84;stroke-dashoffset:84;animation:draw .6s 1s ease forwards"/>
+          <path id="p-sfsd" d="M68,200 C95,315 158,424 222,482" class="route-dim" style="stroke-dasharray:350;stroke-dashoffset:350;animation:draw 1.6s 1.2s ease forwards"/>
+
+          <!-- Moving dots -->
+          <circle r="4.5" fill="var(--accent)" style="filter:drop-shadow(0 0 7px #FF4D00)">
+            <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.5s"><mpath href="#p-sfla"/></animateMotion>
+          </circle>
+          <circle r="3.5" fill="var(--accent)" style="filter:drop-shadow(0 0 5px #FF4D00)">
+            <animateMotion dur="2s" repeatCount="indefinite" begin="2.1s"><mpath href="#p-sacla"/></animateMotion>
+          </circle>
+          <circle r="3.5" fill="var(--accent)" style="filter:drop-shadow(0 0 5px #FF4D00)">
+            <animateMotion dur="1.8s" repeatCount="indefinite" begin="1.8s"><mpath href="#p-sfsac"/></animateMotion>
+          </circle>
+          <circle r="3" fill="var(--accent)" style="filter:drop-shadow(0 0 5px #FF4D00)">
+            <animateMotion dur="1.4s" repeatCount="indefinite" begin="3s"><mpath href="#p-lasd"/></animateMotion>
+          </circle>
+          <circle r="3" fill="rgba(255,77,0,.6)" style="filter:drop-shadow(0 0 4px #FF4D00)">
+            <animateMotion dur="3.6s" repeatCount="indefinite" begin="2.6s"><mpath href="#p-sfsd"/></animateMotion>
+          </circle>
+
+          <!-- City nodes (on top of routes) -->
+          <circle cx="68" cy="200" r="16" class="city-good"/>
+          <text x="68" y="204" text-anchor="middle" class="city-lbl">SF</text>
+          <circle cx="294" cy="172" r="16" class="city-good"/>
+          <text x="294" y="176" text-anchor="middle" class="city-lbl">SAC</text>
+          <circle cx="192" cy="404" r="18" class="city-good"/>
+          <text x="192" y="408" text-anchor="middle" class="city-lbl">LA</text>
+          <circle cx="222" cy="482" r="13" class="city-good"/>
+          <text x="222" y="486" text-anchor="middle" class="city-lbl">SD</text>
+        </svg>
+      </div>
+
+    </div>
+    <p class="viz-note">With brokers, every deal passes through a middleman who takes <b>15–25% cut</b>. Sulus routes connections directly — you keep the difference.</p>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" class="compare">
+  <div class="s-tag">The numbers</div>
+  <div class="s-title">What brokers<br>cost you</div>
+  <div class="s-sub">Same route. Same car. Very different outcome.</div>
+  <div class="ctable">
+    <div class="ch b"><div class="chn b">Traditional Broker</div><div class="chp b">$850</div><div class="chn2">Avg LA → SF, sedan, open transport</div></div>
+    <div class="ch s"><div class="chn s">Sulus Direct</div><div class="chp s">$420</div><div class="chn2">Same route. No broker markup.</div></div>
+    <div class="cc b"><span class="ci">❌</span>Broker assigns carrier — you have no say</div>
+    <div class="cc s"><span class="ci">✅</span>You choose who you work with</div>
+    <div class="cc b"><span class="ci">❌</span>15–25% markup added to every deal</div>
+    <div class="cc s"><span class="ci">✅</span>Direct price, zero commission</div>
+    <div class="cc b"><span class="ci">❌</span>Slow matching — days or weeks</div>
+    <div class="cc s"><span class="ci">✅</span>First carrier contacts in hours</div>
+    <div class="cc b"><span class="ci">❌</span>Hidden fees appear at pickup</div>
+    <div class="cc s"><span class="ci">✅</span>Agreed price. No surprises.</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw">
+  <div class="s-tag">The process</div>
+  <div class="s-title">Three steps.<br>Zero brokers.</div>
+  <div class="steps">
+    <div class="step">
+      <div class="sn">01</div>
+      <div class="st">Post Your Route</div>
+      <p class="sp">Describe pickup, destination, vehicle, and your price. Goes live instantly — no broker vetting, no waiting room, no middleman approval.</p>
+    </div>
+    <div class="step">
+      <div class="sn">02</div>
+      <div class="st">Connect Direct</div>
+      <p class="sp">Verified carriers, flippers and dealers see your listing and reach out directly. You review profiles, pick who you want, and negotiate on your terms.</p>
+    </div>
+    <div class="step" style="background-image:url('/images/car-key.jpg');background-size:cover;background-position:center">
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.75)"></div>
+      <div style="position:relative;z-index:1">
+        <div class="sn">03</div>
+        <div class="st">Deal Done</div>
+        <p class="sp">Agree on price and timing. Get your car moved. What you negotiated is what you pay — not a cent more. No broker surprise at the end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist">
+  <h2>Skip the<br>broker.<br>Join now.</h2>
+  <p>California's first direct auto transport marketplace.<br>Early access is free — and always will be.</p>
+  <div class="wlf">
+    <input type="email" placeholder="your@email.com">
+    <button>Get Early Access →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">SU<b style="color:var(--accent)">L</b>US</div>
+  <p>© 2026 Sulus. California only. No brokers, ever.</p>
+  <p>Hybrid H1+H2 — Final</p>
+</footer>
+</body>
+</html>
